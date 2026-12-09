@@ -5,6 +5,11 @@
             "runtime": "vercel-php@0.8.0",
             "memory": 1024,
             "maxDuration": 15
+        },
+        "api/sitemap.php": {
+            "runtime": "vercel-php@0.8.0",
+            "memory": 1024,
+            "maxDuration": 15
         }
     },
     "routes": [{
@@ -17,7 +22,7 @@
         },
         {
             "src": "/sitemap.xml",
-            "dest": "/sitemap.xml"
+            "dest": "/api/sitemap.php"
         },
         {
             "src": "/assets/(.*)",
