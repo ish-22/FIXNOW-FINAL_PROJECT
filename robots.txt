@@ -3,15 +3,22 @@ Allow: /
 
 Disallow: /admin/
 Disallow: /service-vendor/
+Disallow: /api/
 Disallow: /signin.php
 Disallow: /signup.php
+Disallow: /forgot_password.php
+Disallow: /reset_password.php
 Disallow: /booking.php
+Disallow: /bookingHistory.php
+Disallow: /chat.php
 Disallow: /payment.php
 Disallow: /payment-success.php
 Disallow: /registration-payment.php
-Disallow: /bookingHistory.php
-Disallow: /chat.php
 Disallow: /profile.php
 Disallow: /profileupdate.php
+Disallow: /submit_feedback.php
+Disallow: /feedback.php
+Disallow: /user_feedback.php
+Disallow: /test_mail.php
 
 Sitemap: https://fixnow-web-ruddy.vercel.app/sitemap.xml

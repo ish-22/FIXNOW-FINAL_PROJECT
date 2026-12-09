@@ -39,6 +39,9 @@ if (isset($seo_page_description) && trim($seo_page_description) !== '') {
 
 $seo_private_pages = ['signin.php', 'signup.php', 'forgot_password.php', 'reset_password.php', 'profile.php', 'profileupdate.php', 'booking.php', 'bookingHistory.php', 'chat.php', 'payment.php', 'payment-success.php', 'registration-payment.php', 'submit_feedback.php', 'feedback.php', 'user_feedback.php', 'test_mail.php'];
 $seo_robots = in_array($current_page, $seo_private_pages, true) ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+if (isset($is_pending) && $is_pending) {
+    $seo_robots = 'noindex, nofollow';
+}
 $seo_canonical = rtrim($seo_base_url, '/') . $seo_url_path;
 ?>
 <!DOCTYPE html>
