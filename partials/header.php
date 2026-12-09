@@ -1,7 +1,45 @@
 <?php
 // Start session and include configuration
 include_once('config/constant.php');
-$current_page = basename($_SERVER['PHP_SELF']);
+$current_page = basename(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
+if ($current_page === '' || $current_page === '/') {
+    $current_page = 'index.php';
+} elseif (!str_ends_with($current_page, '.php')) {
+    $current_page .= '.php';
+}
+
+$seo_base_url = 'https://fixnow-web-ruddy.vercel.app';
+$seo_url_path = '/' . ltrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/');
+if ($seo_url_path === '/index.php') {
+    $seo_url_path = '/';
+}
+
+$seo_pages = [
+    'index.php' => ['title' => 'FIXNOW - Trusted On-Demand Home Services in Sri Lanka', 'description' => 'Find and book verified electricians, plumbers, AC technicians, cleaners, carpenters and trusted home service specialists across Sri Lanka.'],
+    'services.php' => ['title' => 'Professional Home & Technical Services | FIXNOW', 'description' => 'Explore FIXNOW professional services and compare verified specialists for repairs, maintenance and home care across Sri Lanka.'],
+    'vendors.php' => ['title' => 'Find Verified Local Specialists | FIXNOW', 'description' => 'Search verified FIXNOW specialists by service and town, compare providers and book a trusted professional near you.'],
+    'offers.php' => ['title' => 'Service Deals & Exclusive Offers | FIXNOW', 'description' => 'Discover the latest FIXNOW offers and discounted home maintenance and repair services.'],
+    'dailyHacks.php' => ['title' => 'Home Maintenance Tips & DIY Hacks | FIXNOW', 'description' => 'Read practical DIY and home maintenance tips from FIXNOW specialists.'],
+    'faq.php' => ['title' => 'Frequently Asked Questions | FIXNOW', 'description' => 'Get answers to common questions about FIXNOW bookings, payments, specialist verification and service delivery.'],
+    'about.php' => ['title' => 'About FIXNOW | Sri Lanka Service Marketplace', 'description' => 'Learn about FIXNOW and how it connects homeowners with verified technical specialists and service professionals.'],
+    'contact.php' => ['title' => 'Contact FIXNOW Support', 'description' => 'Contact the FIXNOW team for booking help, specialist support and general enquiries.'],
+    'privacy_policy.php' => ['title' => 'Privacy Policy | FIXNOW', 'description' => 'Read the FIXNOW privacy policy and learn how personal information is collected, used and protected.'],
+    'terms_of_service.php' => ['title' => 'Terms of Service | FIXNOW', 'description' => 'Review the FIXNOW terms of service for customers and specialist service providers.'],
+];
+
+$seo_title = $seo_pages[$current_page]['title'] ?? 'FIXNOW - Trusted On-Demand Services';
+$seo_description = $seo_pages[$current_page]['description'] ?? 'Book trusted, verified on-demand service specialists with FIXNOW.';
+
+if (isset($seo_page_title) && trim($seo_page_title) !== '') {
+    $seo_title = $seo_page_title;
+}
+if (isset($seo_page_description) && trim($seo_page_description) !== '') {
+    $seo_description = $seo_page_description;
+}
+
+$seo_private_pages = ['signin.php', 'signup.php', 'forgot_password.php', 'reset_password.php', 'profile.php', 'profileupdate.php', 'booking.php', 'bookingHistory.php', 'chat.php', 'payment.php', 'payment-success.php', 'registration-payment.php', 'submit_feedback.php', 'feedback.php', 'user_feedback.php', 'test_mail.php'];
+$seo_robots = in_array($current_page, $seo_private_pages, true) ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+$seo_canonical = rtrim($seo_base_url, '/') . $seo_url_path;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -10,7 +48,40 @@ $current_page = basename($_SERVER['PHP_SELF']);
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FIXNOW - Trusted On-Demand Specialists & Services</title>
+    <title><?php echo htmlspecialchars($seo_title); ?></title>
+    <meta name="description" content="<?php echo htmlspecialchars($seo_description); ?>" />
+    <meta name="robots" content="<?php echo htmlspecialchars($seo_robots); ?>" />
+    <link rel="canonical" href="<?php echo htmlspecialchars($seo_canonical); ?>" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FIXNOW" />
+    <meta property="og:title" content="<?php echo htmlspecialchars($seo_title); ?>" />
+    <meta property="og:description" content="<?php echo htmlspecialchars($seo_description); ?>" />
+    <meta property="og:url" content="<?php echo htmlspecialchars($seo_canonical); ?>" />
+    <meta property="og:image" content="<?php echo htmlspecialchars($seo_base_url); ?>/assets/images/fixnow-logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="<?php echo htmlspecialchars($seo_title); ?>" />
+    <meta name="twitter:description" content="<?php echo htmlspecialchars($seo_description); ?>" />
+    <meta name="twitter:image" content="<?php echo htmlspecialchars($seo_base_url); ?>/assets/images/fixnow-logo.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "FIXNOW",
+      "url": "<?php echo htmlspecialchars($seo_base_url); ?>/",
+      "logo": "<?php echo htmlspecialchars($seo_base_url); ?>/assets/images/fixnow-logo-icon.png",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Sri Lanka"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+94-777-456-789",
+        "contactType": "customer support",
+        "areaServed": "LK",
+        "availableLanguage": ["English", "Sinhala", "Tamil"]
+      }
+    }
+    </script>
     <link rel="shortcut icon" href="./assets/images/fixnow-logo-icon.png" type="image/svg+xml" />
     
     <!-- Google Fonts & Font Awesome 6 Icons -->
