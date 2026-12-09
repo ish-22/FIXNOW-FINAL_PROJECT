@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /service-vendor/
+Disallow: /signin.php
+Disallow: /signup.php
+Disallow: /booking.php
+Disallow: /payment.php
+Disallow: /payment-success.php
+Disallow: /registration-payment.php
+Disallow: /bookingHistory.php
+Disallow: /chat.php
+Disallow: /profile.php
+Disallow: /profileupdate.php
+
+Sitemap: https://fixnow-web-ruddy.vercel.app/sitemap.xml

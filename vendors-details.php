@@ -114,6 +114,9 @@ if (empty($avatar_file) || !file_exists($avatar_path)) {
     $avatar_path = "./assets/images/default-avatar.png";
 }
 
+$seo_page_title = htmlspecialchars_decode($vendor['full_name']) . ' - ' . htmlspecialchars_decode($vendor['service_type']) . ' in ' . htmlspecialchars_decode($vendor['town_name'] ?? 'Sri Lanka') . ' | FIXNOW';
+$seo_page_description = 'Book ' . htmlspecialchars_decode($vendor['full_name']) . ', a FIXNOW verified ' . htmlspecialchars_decode($vendor['service_type']) . ' specialist in ' . htmlspecialchars_decode($vendor['town_name'] ?? 'Sri Lanka') . '.';
+
 include('./partials/header.php');
 ?>
 
